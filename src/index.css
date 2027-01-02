@@ -1,0 +1,934 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #fbf7f4;
+    color: #1c0d16;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #0e050b;
+    color: #faf3ed;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Burgundy, Imperial Crimson & Champagne Gold Canvas & Glass System
+   ========================================================================== */
+
+.studymate-canvas {
+  background-color: #fbf7f4;
+  background-image:
+    radial-gradient(circle at 86% 6%, rgba(164, 28, 62, 0.08), transparent 44%),
+    radial-gradient(circle at 12% 86%, rgba(217, 167, 108, 0.11), transparent 46%);
+}
+
+.dark .studymate-canvas {
+  background-color: #0e050b;
+  background-image:
+    radial-gradient(circle at 85% 10%, rgba(164, 28, 62, 0.34), transparent 42%),
+    radial-gradient(circle at 15% 74%, rgba(116, 16, 41, 0.32), transparent 46%),
+    radial-gradient(circle at 55% 94%, rgba(226, 178, 122, 0.16), transparent 44%);
+}
+
+/* Primary frosted burgundy-obsidian glass card */
+.studymate-glass {
+  background-color: rgba(255, 253, 251, 0.96);
+  border: 1px solid #eadad2;
+  box-shadow:
+    0 10px 30px -18px rgba(72, 16, 36, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .studymate-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(36, 14, 27, 0.9) 0%,
+    rgba(21, 8, 16, 0.95) 100%
+  );
+  border: 1px solid rgba(242, 210, 169, 0.18);
+  box-shadow:
+    0 16px 38px -22px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(242, 210, 169, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+/* Rich burgundy-crimson highlighted card */
+.studymate-card-crimson {
+  background: linear-gradient(145deg, #fff4f5 0%, #fffaf7 100%);
+  border: 1px solid #efc5ce;
+  box-shadow: 0 10px 26px -16px rgba(158, 27, 59, 0.18);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 200ms ease;
+}
+
+.dark .studymate-card-crimson {
+  background: radial-gradient(
+      circle at 18% 20%,
+      rgba(176, 30, 68, 0.48),
+      transparent 66%
+    ),
+    linear-gradient(155deg, rgba(56, 15, 32, 0.95) 0%, rgba(25, 9, 19, 0.97) 100%);
+  border: 1px solid rgba(242, 210, 169, 0.28);
+  box-shadow:
+    0 18px 40px -22px rgba(164, 28, 62, 0.42),
+    inset 0 1px 0 rgba(242, 210, 169, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+/* Spotlight crimson-to-champagne-gold hero banner */
+.studymate-card-amber {
+  background: linear-gradient(135deg, #fff3ee 0%, #fdf6ef 55%, #ffffff 100%);
+  border: 1px solid #ebcdb9;
+  box-shadow: 0 14px 36px -20px rgba(164, 28, 62, 0.18);
+}
+
+.dark .studymate-card-amber {
+  background: radial-gradient(
+      circle at 84% 52%,
+      rgba(229, 184, 135, 0.46) 0%,
+      rgba(164, 28, 62, 0.56) 44%,
+      rgba(28, 10, 20, 0.97) 100%
+    );
+  border: 1px solid rgba(242, 210, 169, 0.34);
+  box-shadow:
+    0 22px 48px -24px rgba(164, 28, 62, 0.5),
+    inset 0 1px 0 rgba(252, 235, 215, 0.2);
+  backdrop-filter: blur(20px);
+}
+
+/* Featured bento card corner radial champagne-crimson glow */
+.studymate-card-explore {
+  background: linear-gradient(145deg, #fff6ef 0%, #ffeff3 60%, #ffffff 100%);
+  border: 1px solid #eac2cb;
+  box-shadow: 0 12px 28px -16px rgba(164, 28, 62, 0.18);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 200ms ease;
+}
+
+.dark .studymate-card-explore {
+  background:
+    radial-gradient(circle at 86% 20%, rgba(235, 186, 132, 0.46) 0%, transparent 52%),
+    radial-gradient(circle at 20% 85%, rgba(172, 29, 66, 0.52) 0%, transparent 62%),
+    linear-gradient(145deg, rgba(44, 14, 27, 0.95) 0%, rgba(22, 8, 17, 0.97) 100%);
+  border: 1px solid rgba(242, 210, 169, 0.34);
+  box-shadow:
+    0 18px 40px -22px rgba(229, 184, 135, 0.22),
+    inset 0 1px 0 rgba(252, 235, 215, 0.18);
+  backdrop-filter: blur(18px);
+}
+
+/* Signature imperial crimson + champagne-gold trimmed primary CTA */
+.studymate-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #b82348 0%, #861331 58%, #6d0d27 100%);
+  color: #fffaf5;
+  border: 1px solid rgba(242, 210, 169, 0.36);
+  box-shadow:
+    0 8px 22px -8px rgba(164, 28, 62, 0.72),
+    inset 0 1px 0 rgba(252, 235, 215, 0.28);
+  transition: filter 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms ease, opacity 160ms ease;
+}
+
+.studymate-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.09);
+  box-shadow:
+    0 10px 26px -6px rgba(184, 35, 72, 0.78),
+    0 0 0 1px rgba(242, 210, 169, 0.3),
+    inset 0 1px 0 rgba(252, 235, 215, 0.36);
+}
+
+.studymate-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.studymate-btn-primary:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+/* Circular champagne-trimmed icon orb */
+.studymate-icon-orb {
+  background: linear-gradient(145deg, #fcf4ef 0%, #f4e6e2 100%);
+  border: 1px solid #e4cdc4;
+  color: #8f1636;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: border-color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.dark .studymate-icon-orb {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(242, 210, 169, 0.28);
+  color: #f4d6b0;
+  box-shadow: inset 0 1px 0 rgba(252, 235, 215, 0.14);
+}
+
+/* Luminous burgundy + champagne-gold mascot aura */
+.studymate-mascot-aura {
+  background: radial-gradient(
+    circle at 38% 32%,
+    rgba(242, 210, 169, 0.28),
+    rgba(164, 28, 62, 0.36) 56%,
+    rgba(24, 8, 17, 0.94) 100%
+  );
+  border: 1px solid rgba(242, 210, 169, 0.36);
+  box-shadow:
+    0 24px 64px -16px rgba(164, 28, 62, 0.65),
+    0 0 36px -10px rgba(229, 184, 135, 0.24),
+    inset 0 1px 22px rgba(242, 210, 169, 0.2);
+}
+
+/* ==========================================================================
+   Interactive Animated Search Bar & Mini-Game Platform Stage
+   ========================================================================== */
+
+.studymate-search-shell {
+  position: relative;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.studymate-search-shell:hover {
+  border-color: rgba(184, 35, 72, 0.42);
+}
+
+.dark .studymate-search-shell:hover {
+  border-color: rgba(242, 210, 169, 0.38);
+}
+
+.studymate-search-shell:focus-within {
+  transform: translateY(-1px);
+  border-color: #b82348;
+  box-shadow:
+    0 12px 30px -14px rgba(164, 28, 62, 0.45),
+    0 0 0 3px rgba(184, 35, 72, 0.14);
+}
+
+.dark .studymate-search-shell:focus-within {
+  border-color: rgba(242, 210, 169, 0.58);
+  box-shadow:
+    0 14px 36px -14px rgba(164, 28, 62, 0.55),
+    0 0 0 3px rgba(242, 210, 169, 0.16);
+}
+
+/* Wide rounded translucent dark-burgundy pill search bar with crimson & gold glow */
+.studymate-minigame-search {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(52, 12, 29, 0.9) 0%,
+    rgba(28, 7, 17, 0.94) 55%,
+    rgba(42, 10, 24, 0.9) 100%
+  );
+  border: 1px solid rgba(242, 210, 169, 0.3);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 16px 38px -16px rgba(110, 14, 42, 0.65),
+    0 0 24px -8px rgba(184, 35, 72, 0.42),
+    inset 0 1px 0 rgba(252, 235, 215, 0.22),
+    inset 0 -1px 0 rgba(184, 35, 72, 0.28);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.studymate-minigame-search:hover {
+  border-color: rgba(242, 210, 169, 0.48);
+  box-shadow:
+    0 18px 42px -14px rgba(145, 20, 56, 0.72),
+    0 0 28px -6px rgba(242, 210, 169, 0.28),
+    inset 0 1px 0 rgba(252, 235, 215, 0.3);
+}
+
+.studymate-minigame-search:focus-within {
+  transform: translateY(-1px);
+  border-color: rgba(242, 210, 169, 0.66);
+  box-shadow:
+    0 20px 46px -14px rgba(164, 28, 62, 0.78),
+    0 0 0 3px rgba(242, 210, 169, 0.18),
+    0 0 30px -6px rgba(184, 35, 72, 0.5),
+    inset 0 1px 0 rgba(252, 235, 215, 0.35);
+}
+
+.studymate-minigame-composer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(56, 12, 31, 0.94) 0%,
+    rgba(28, 7, 17, 0.96) 55%,
+    rgba(46, 11, 26, 0.94) 100%
+  );
+  border: 1px solid rgba(242, 210, 169, 0.34);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 16px 38px -16px rgba(110, 14, 42, 0.62),
+    0 0 24px -8px rgba(184, 35, 72, 0.44),
+    inset 0 1px 0 rgba(252, 235, 215, 0.22),
+    inset 0 -1px 0 rgba(184, 35, 72, 0.28);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.studymate-minigame-composer:hover {
+  border-color: rgba(242, 210, 169, 0.5);
+  box-shadow:
+    0 18px 42px -14px rgba(145, 20, 56, 0.72),
+    0 0 28px -6px rgba(242, 210, 169, 0.26),
+    inset 0 1px 0 rgba(252, 235, 215, 0.3);
+}
+
+.studymate-minigame-composer:focus-within {
+  transform: translateY(-1px);
+  border-color: rgba(242, 210, 169, 0.68);
+  box-shadow:
+    0 20px 46px -14px rgba(164, 28, 62, 0.78),
+    0 0 0 3px rgba(242, 210, 169, 0.18),
+    0 0 30px -6px rgba(184, 35, 72, 0.5),
+    inset 0 1px 0 rgba(252, 235, 215, 0.35);
+}
+
+.studymate-minigame-stage {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: 10;
+  transition: opacity 220ms ease;
+}
+
+.studymate-minigame-platform {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(242, 210, 169, 0.22) 14%,
+    rgba(242, 210, 169, 0.46) 50%,
+    rgba(242, 210, 169, 0.22) 86%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px rgba(242, 210, 169, 0.26);
+}
+
+.studymate-minigame-carrier {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 22px;
+  height: 22px;
+  will-change: transform;
+}
+
+.studymate-char-shadow {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(8, 2, 5, 0.75);
+  filter: blur(1px);
+  transform-origin: center;
+}
+
+.studymate-minigame-flip {
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes charStepBob {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-1.8px) scale(0.97, 1.04);
+  }
+}
+
+@keyframes charCalmBreath {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-0.8px) scale(1.01, 0.99);
+  }
+}
+
+@keyframes charLegSwingA {
+  0%, 100% {
+    transform: translateX(-1.4px) rotate(12deg);
+  }
+  50% {
+    transform: translateX(1.6px) rotate(-14deg);
+  }
+}
+
+@keyframes charLegSwingB {
+  0%, 100% {
+    transform: translateX(1.6px) rotate(-14deg);
+  }
+  50% {
+    transform: translateX(-1.4px) rotate(12deg);
+  }
+}
+
+@keyframes charArmWave {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+.studymate-char-stride {
+  width: 100%;
+  height: 100%;
+  transform-origin: bottom center;
+  animation: charStepBob 0.36s ease-in-out infinite;
+}
+
+.studymate-char-stride-2 {
+  animation-duration: 0.31s;
+}
+
+.studymate-char-stride-3 {
+  animation-duration: 0.42s;
+}
+
+.char-leg-a {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: charLegSwingA 0.36s ease-in-out infinite;
+}
+
+.char-leg-b {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: charLegSwingB 0.36s ease-in-out infinite;
+}
+
+.char-arm-swing {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: charArmWave 0.42s ease-in-out infinite;
+}
+
+.studymate-minigame-carrier[data-docked='true'] .studymate-char-stride {
+  animation: charCalmBreath 2.4s ease-in-out infinite;
+}
+
+.studymate-minigame-carrier[data-docked='true'] .char-leg-a,
+.studymate-minigame-carrier[data-docked='true'] .char-leg-b,
+.studymate-minigame-carrier[data-docked='true'] .char-arm-swing {
+  animation: none;
+  transform: none;
+}
+
+.studymate-minigame-carrier[data-jumping='true'] .studymate-char-stride {
+  transform: scale(0.95, 1.07);
+}
+
+.studymate-search-icon {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms ease;
+}
+
+.studymate-search-shell:focus-within .studymate-search-icon,
+.studymate-minigame-search:focus-within .studymate-search-icon {
+  transform: scale(1.12) rotate(-8deg);
+  color: #f2d2a9;
+}
+
+.dark .studymate-search-shell:focus-within .studymate-search-icon {
+  color: #f2d2a9;
+}
+
+/* ==========================================================================
+   Robot Mascot, Voice Interaction & Profile Ring Animations
+   ========================================================================== */
+
+@keyframes robotFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes robotDance {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translateY(-5px) rotate(-4deg) scale(1.02);
+  }
+  45% {
+    transform: translateY(0px) rotate(0deg) scale(0.98, 1.02);
+  }
+  70% {
+    transform: translateY(-6px) rotate(4.5deg) scale(1.02);
+  }
+  88% {
+    transform: translateY(-1px) rotate(-1.5deg) scale(1);
+  }
+}
+
+@keyframes robotWalk {
+  0%, 100% {
+    transform: translateX(-3px) translateY(0px) rotate(-2deg);
+  }
+  25% {
+    transform: translateX(0px) translateY(-3px) rotate(0deg);
+  }
+  50% {
+    transform: translateX(3px) translateY(0px) rotate(2deg);
+  }
+  75% {
+    transform: translateX(0px) translateY(-3px) rotate(0deg);
+  }
+}
+
+@keyframes robotHappyBounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  30% {
+    transform: translateY(-7px) scale(1.03);
+  }
+  55% {
+    transform: translateY(0px) scale(0.97, 1.03);
+  }
+  75% {
+    transform: translateY(-3px) scale(1.01);
+  }
+}
+
+@keyframes robotHeadTilt {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-4.5deg);
+  }
+  70% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes robotListenTilt {
+  0%, 100% {
+    transform: rotate(-5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-2deg) translateY(-2px);
+  }
+}
+
+@keyframes robotBlink {
+  0%, 44%, 48%, 92%, 96%, 100% {
+    transform: scaleY(1);
+  }
+  46%, 94% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes robotThinkingEyes {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  25% {
+    transform: translateX(-3.2px);
+  }
+  75% {
+    transform: translateX(3.2px);
+  }
+}
+
+@keyframes robotAntennaPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes robotWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+  75% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes robotGreetingWave {
+  0%, 100% {
+    transform: rotate(-18deg);
+  }
+  25% {
+    transform: rotate(-44deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+  75% {
+    transform: rotate(-40deg);
+  }
+}
+
+@keyframes robotSpeakMouthBar {
+  0%, 100% {
+    transform: scaleY(0.42);
+  }
+  50% {
+    transform: scaleY(1.25);
+  }
+}
+
+@keyframes robotEarPulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes robotHaloSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes micPulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes profileRingSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dropdownReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes softFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.robot-float {
+  animation: robotFloat 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.robot-mood-greeting {
+  animation: robotHappyBounce 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.robot-mood-dancing {
+  animation: robotDance 1.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.robot-mood-walking {
+  animation: robotWalk 1.3s ease-in-out infinite;
+  will-change: transform;
+}
+
+.robot-mood-happy,
+.robot-mood-excited {
+  animation: robotHappyBounce 1.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.robot-mood-speaking {
+  animation: robotFloat 2.1s ease-in-out infinite;
+  will-change: transform;
+}
+
+.robot-mood-listening {
+  animation: robotFloat 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.robot-mood-thinking {
+  animation: robotFloat 2.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.robot-head-idle {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: robotHeadTilt 6.4s ease-in-out infinite;
+}
+
+.robot-head-listening {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: robotListenTilt 2.2s ease-in-out infinite;
+}
+
+.robot-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: robotBlink 5.2s ease-in-out infinite;
+}
+
+.robot-eye-thinking {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: robotThinkingEyes 1.7s ease-in-out infinite;
+}
+
+.robot-antenna {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: robotAntennaPulse 2.4s ease-in-out infinite;
+}
+
+.robot-antenna-fast {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: robotAntennaPulse 0.9s ease-in-out infinite;
+}
+
+.robot-arm-wave {
+  transform-box: fill-box;
+  transform-origin: 85% 20%;
+  animation: robotWave 3.8s ease-in-out infinite;
+}
+
+.robot-arm-greeting {
+  transform-box: fill-box;
+  transform-origin: 85% 20%;
+  animation: robotGreetingWave 1.15s ease-in-out infinite;
+}
+
+.robot-speak-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: robotSpeakMouthBar 0.48s ease-in-out infinite;
+}
+
+.robot-ear-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: robotEarPulse 1.3s ease-in-out infinite;
+}
+
+.robot-halo-ring {
+  animation: robotHaloSpin 18s linear infinite;
+}
+
+.robot-halo-ring-fast {
+  animation: robotHaloSpin 5.5s linear infinite;
+}
+
+.studymate-mic-pulse {
+  animation: micPulseRing 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.studymate-profile-ring {
+  background: conic-gradient(
+    from 0deg,
+    #f2d2a9 0deg,
+    #b82348 110deg,
+    #fcebd7 215deg,
+    #861331 300deg,
+    #f2d2a9 360deg
+  );
+  animation: profileRingSpin 7s linear infinite;
+}
+
+.studymate-dropdown-enter {
+  animation: dropdownReveal 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.studymate-enter {
+  animation: softFadeUp 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Restrained custom scrollbars */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(140, 80, 96, 0.32);
+  border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(140, 80, 96, 0.52);
+}
+
+.dark .custom-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(242, 210, 169, 0.24);
+}
+
+@keyframes typingPulse {
+  0%, 60%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.typing-dot {
+  animation: typingPulse 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-float,
+  .robot-mood-greeting,
+  .robot-mood-dancing,
+  .robot-mood-walking,
+  .robot-mood-happy,
+  .robot-mood-excited,
+  .robot-mood-speaking,
+  .robot-mood-listening,
+  .robot-mood-thinking,
+  .robot-head-idle,
+  .robot-head-listening,
+  .robot-eye,
+  .robot-eye-thinking,
+  .robot-antenna,
+  .robot-antenna-fast,
+  .robot-arm-wave,
+  .robot-arm-greeting,
+  .robot-speak-bar,
+  .robot-ear-ripple,
+  .robot-halo-ring,
+  .robot-halo-ring-fast,
+  .studymate-mic-pulse,
+  .studymate-profile-ring,
+  .studymate-dropdown-enter,
+  .studymate-enter,
+  .studymate-char-stride,
+  .char-leg-a,
+  .char-leg-b,
+  .char-arm-swing,
+  .studymate-minigame-carrier {
+    animation: none;
+    will-change: auto;
+  }
+
+  .typing-dot {
+    animation: none;
+    opacity: 0.7;
+  }
+}

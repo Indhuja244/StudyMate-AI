@@ -1,0 +1,220 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'major', 'level', 'dailyGoalMinutes',
+          'tutorStyle', 'systemInstruction', 'enterToSend', 'showFollowUps', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'major', 'level', 'dailyGoalMinutes',
+          'tutorStyle', 'systemInstruction', 'enterToSend', 'showFollowUps', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.major is string && data.major.size() <= 100
+        && data.level is string && data.level.size() <= 80
+        && data.dailyGoalMinutes is int && data.dailyGoalMinutes >= 15 && data.dailyGoalMinutes <= 600
+        && data.tutorStyle is string && data.tutorStyle in ['clear', 'detailed', 'socratic', 'concise']
+        && data.systemInstruction is string && data.systemInstruction.size() <= 2000
+        && data.enterToSend is bool
+        && data.showFollowUps is bool
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidConversation(data, userId) {
+      return data.keys().hasAll(['ownerId', 'title', 'subject', 'messageCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'subject', 'messageCount', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 60
+        && data.messageCount is int && data.messageCount >= 0 && data.messageCount <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidMessage(data, userId) {
+      return data.keys().hasAll(['ownerId', 'role', 'content', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'role', 'content', 'sourceNote', 'followUps', 'createdAt'])
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.role is string && data.role in ['user', 'assistant']
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 20000
+        && (!('sourceNote' in data) || (data.sourceNote is string && data.sourceNote.size() <= 80))
+        && (!('followUps' in data) || (
+          data.followUps is list
+          && data.followUps.size() <= 5
+          && (data.followUps.size() == 0 || (data.followUps[0] is string && data.followUps[0].size() <= 160))
+        ))
+        && data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    function isValidStudyTask(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'subject', 'topic', 'examDate', 'durationMinutes',
+          'priority', 'scheduledDay', 'scheduledSlot', 'completed', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'subject', 'topic', 'examDate', 'durationMinutes',
+          'priority', 'scheduledDay', 'scheduledSlot', 'completed', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 80
+        && data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 200
+        && data.examDate is string && data.examDate.size() == 10 && data.examDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.durationMinutes is int && data.durationMinutes >= 5 && data.durationMinutes <= 600
+        && data.priority is string && data.priority in ['High', 'Medium', 'Low']
+        && data.scheduledDay is string && data.scheduledDay.size() >= 1 && data.scheduledDay.size() <= 40
+        && data.scheduledSlot is string && data.scheduledSlot.size() >= 1 && data.scheduledSlot.size() <= 40
+        && data.completed is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidQuizResult(data, userId) {
+      return data.keys().hasAll(['ownerId', 'topic', 'subject', 'difficulty', 'score', 'total', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'topic', 'subject', 'difficulty', 'score', 'total', 'createdAt'])
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 200
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 80
+        && data.difficulty is string && data.difficulty in ['Easy', 'Medium', 'Hard']
+        && data.score is int && data.score >= 0 && data.score <= 50
+        && data.total is int && data.total >= 1 && data.total <= 50 && data.score <= data.total
+        && data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    function isValidDocumentMeta(data, userId) {
+      return data.keys().hasAll(['ownerId', 'name', 'subject', 'pages', 'sizeLabel', 'chunkCount', 'summary', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'subject', 'pages', 'sizeLabel', 'chunkCount', 'summary', 'createdAt'])
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 180
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 80
+        && data.pages is int && data.pages >= 1 && data.pages <= 2000
+        && data.sizeLabel is string && data.sizeLabel.size() >= 1 && data.sizeLabel.size() <= 30
+        && data.chunkCount is int && data.chunkCount >= 0 && data.chunkCount <= 5000
+        && data.summary is string && data.summary.size() <= 1000
+        && data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    // User profile & preferences (strict owner isolation)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId) && isVerifiedOwner(userId) && isValidUserProfile(incoming(), userId);
+      allow update: if isValidId(userId) && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'major', 'level', 'dailyGoalMinutes',
+          'tutorStyle', 'systemInstruction', 'enterToSend', 'showFollowUps', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isVerifiedOwner(userId);
+
+      // Conversations
+      match /conversations/{conversationId} {
+        allow get: if isValidId(userId) && isValidId(conversationId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(conversationId) && isVerifiedOwner(userId)
+          && isValidConversation(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if isValidId(userId) && isValidId(conversationId) && isVerifiedOwner(userId)
+          && isValidConversation(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'subject', 'messageCount', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(conversationId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+
+        // Messages subcollection (Master Gate checks parent conversation ownership)
+        match /messages/{messageId} {
+          allow get: if isValidId(userId) && isValidId(conversationId) && isValidId(messageId)
+            && isOwner(userId)
+            && existing().ownerId == request.auth.uid;
+          allow list: if isOwner(userId)
+            && resource.data.ownerId == request.auth.uid;
+          allow create: if isValidId(userId) && isValidId(conversationId) && isValidId(messageId)
+            && isVerifiedOwner(userId)
+            && isValidMessage(incoming(), userId)
+            && existsAfter(/databases/$(database)/documents/users/$(userId)/conversations/$(conversationId))
+            && getAfter(/databases/$(database)/documents/users/$(userId)/conversations/$(conversationId)).data.ownerId == request.auth.uid;
+          allow update: if false;
+          allow delete: if isValidId(userId) && isValidId(conversationId) && isValidId(messageId)
+            && isVerifiedOwner(userId)
+            && existing().ownerId == request.auth.uid;
+        }
+      }
+
+      // Study Planner tasks
+      match /studyTasks/{taskId} {
+        allow get: if isValidId(userId) && isValidId(taskId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(taskId) && isVerifiedOwner(userId)
+          && isValidStudyTask(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if isValidId(userId) && isValidId(taskId) && isVerifiedOwner(userId)
+          && isValidStudyTask(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'subject', 'topic', 'examDate', 'durationMinutes', 'priority', 'scheduledDay', 'scheduledSlot', 'completed', 'updatedAt'
+            ])
+          );
+        allow delete: if isValidId(userId) && isValidId(taskId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+      }
+
+      // Quiz results (immutable outcome records)
+      match /quizResults/{resultId} {
+        allow get: if isValidId(userId) && isValidId(resultId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(resultId) && isVerifiedOwner(userId)
+          && isValidQuizResult(incoming(), userId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(resultId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+      }
+
+      // Uploaded PDF metadata records
+      match /documents/{documentId} {
+        allow get: if isValidId(userId) && isValidId(documentId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(documentId) && isVerifiedOwner(userId)
+          && isValidDocumentMeta(incoming(), userId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(documentId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+      }
+    }
+  }
+}

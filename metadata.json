@@ -1,0 +1,6 @@
+{
+  "name": "StudyMate AI",
+  "description": "Learn Smarter. Understand Better. Achieve More. An intelligent student learning assistant for explanations, study materials, notes, quizzes, and study planning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
